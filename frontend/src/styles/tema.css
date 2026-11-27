@@ -1,0 +1,62 @@
+/* ==========================================================
+   Clube UNESC — tokens de design (paleta extraída da logo)
+   ========================================================== */
+:root {
+  /* Azul royal — cor primária (logo "Clube") */
+  --azul-900: #00246b;
+  --azul-700: #00349a;
+  --azul-600: #0043c0;
+  --azul-500: #1d5fd8;
+  --azul-100: #dbe6fb;
+  --azul-50: #eef3fd;
+
+  /* Verde lima — destaque e ações (logo "Unesc") */
+  --verde-800: #3f5a00;
+  --verde-700: #557a05;
+  --verde-600: #86b312;
+  --verde-500: #a3d322;
+  --verde-100: #e9f6c4;
+  --verde-50: #f5fbe3;
+
+  /* Turquesa — apoio */
+  --turquesa-700: #00747a;
+  --turquesa-600: #02a5ab;
+  --turquesa-500: #02c3ca;
+  --turquesa-100: #cdf3f4;
+  --turquesa-50: #e8fafb;
+
+  /* Neutros */
+  --tinta: #182033;
+  --cinza-700: #3d465a;
+  --cinza-600: #586178;
+  --cinza-400: #9aa2b4;
+  --cinza-300: #d3d8e3;
+  --cinza-200: #e4e8f0;
+  --cinza-100: #f1f3f8;
+  --fundo: #f6f8fc;
+  --superficie: #ffffff;
+
+  /* Estados */
+  --perigo: #c62828;
+  --perigo-50: #fdecec;
+  --aviso: #8a5a00;
+  --aviso-50: #fff6e0;
+
+  /* Tipografia */
+  --fonte-titulo: 'Poppins', system-ui, sans-serif;
+  --fonte-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Forma */
+  --raio-sm: 8px;
+  --raio: 12px;
+  --raio-lg: 20px;
+  --raio-pill: 999px;
+  --sombra-sm: 0 1px 2px rgb(16 24 40 / 6%), 0 1px 3px rgb(16 24 40 / 8%);
+  --sombra: 0 4px 12px rgb(16 24 40 / 8%);
+  --sombra-lg: 0 16px 40px rgb(0 36 107 / 16%);
+  --foco: 0 0 0 3px rgb(2 195 202 / 45%);
+
+  --largura-max: 1200px;
+  --altura-header: 72px;
+  --transicao: 160ms ease;
+}
