@@ -1,0 +1,177 @@
+// Modelo de dados do Clube UNESC
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Papel {
+  ALUNO
+  ADMIN
+}
+
+enum SituacaoAcademica {
+  ATIVO
+  TRANCADO
+  FORMADO
+}
+
+enum PlanoAssinatura {
+  MENSAL
+  SEMESTRAL
+}
+
+enum StatusAssinatura {
+  ATIVA
+  INATIVA
+  CANCELADA
+}
+
+enum TipoDesconto {
+  PERCENTUAL
+  VALOR
+  BRINDE
+}
+
+enum StatusResgate {
+  GERADO
+  UTILIZADO
+  EXPIRADO
+}
+
+/// Simula a base acadêmica da UNESC (sistema externo da faculdade).
+/// O cadastro de alunos é validado contra esta tabela.
+model RegistroAcademico {
+  id                 Int               @id @default(autoincrement())
+  ra                 String            @unique @db.Char(6)
+  cpf                String            @unique @db.Char(11)
+  nome               String
+  emailInstitucional String            @unique
+  curso              String
+  fase               Int
+  situacao           SituacaoAcademica @default(ATIVO)
+  usuario            Usuario?
+
+  @@map("registros_academicos")
+}
+
+model Usuario {
+  id                  Int                @id @default(autoincrement())
+  nome                String
+  email               String             @unique
+  senhaHash           String
+  papel               Papel              @default(ALUNO)
+  criadoEm            DateTime           @default(now())
+  registroAcademicoId Int?               @unique
+  registroAcademico   RegistroAcademico? @relation(fields: [registroAcademicoId], references: [id])
+  assinaturas         Assinatura[]
+  favoritos           Favorito[]
+  resgates            Resgate[]
+
+  @@map("usuarios")
+}
+
+model Assinatura {
+  id        Int              @id @default(autoincrement())
+  plano     PlanoAssinatura
+  status    StatusAssinatura @default(ATIVA)
+  valor     Decimal          @db.Decimal(10, 2)
+  inicio    DateTime         @default(now())
+  fim       DateTime
+  criadoEm  DateTime         @default(now())
+  usuarioId Int
+  usuario   Usuario          @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId, status])
+  @@map("assinaturas")
+}
+
+model Categoria {
+  id               Int               @id @default(autoincrement())
+  nome             String            @unique
+  slug             String            @unique
+  descricao        String?
+  beneficios       Beneficio[]
+  estabelecimentos Estabelecimento[]
+
+  @@map("categorias")
+}
+
+model Estabelecimento {
+  id          Int         @id @default(autoincrement())
+  nome        String
+  descricao   String
+  endereco    String
+  bairro      String
+  cidade      String      @default("Criciúma - SC")
+  telefone    String?
+  whatsapp    String?
+  instagram   String?
+  site        String?
+  ativo       Boolean     @default(true)
+  criadoEm    DateTime    @default(now())
+  categoriaId Int
+  categoria   Categoria   @relation(fields: [categoriaId], references: [id])
+  beneficios  Beneficio[]
+
+  @@map("estabelecimentos")
+}
+
+model Beneficio {
+  id                 Int             @id @default(autoincrement())
+  titulo             String
+  descricao          String
+  tipoDesconto       TipoDesconto
+  valorDesconto      Decimal?        @db.Decimal(10, 2)
+  condicoes          String
+  validoAte          DateTime?
+  destaque           Boolean         @default(false)
+  exclusivoAssinante Boolean         @default(false)
+  limitePorUsuario   Int?
+  ativo              Boolean         @default(true)
+  criadoEm           DateTime        @default(now())
+  atualizadoEm       DateTime        @updatedAt
+  estabelecimentoId  Int
+  estabelecimento    Estabelecimento @relation(fields: [estabelecimentoId], references: [id])
+  categoriaId        Int
+  categoria          Categoria       @relation(fields: [categoriaId], references: [id])
+  favoritos          Favorito[]
+  resgates           Resgate[]
+
+  @@index([categoriaId])
+  @@index([estabelecimentoId])
+  @@map("beneficios")
+}
+
+model Favorito {
+  usuarioId   Int
+  beneficioId Int
+  criadoEm    DateTime  @default(now())
+  usuario     Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  beneficio   Beneficio @relation(fields: [beneficioId], references: [id], onDelete: Cascade)
+
+  @@id([usuarioId, beneficioId])
+  @@map("favoritos")
+}
+
+model Resgate {
+  id          Int           @id @default(autoincrement())
+  codigo      String        @unique
+  status      StatusResgate @default(GERADO)
+  geradoEm    DateTime      @default(now())
+  expiraEm    DateTime
+  utilizadoEm DateTime?
+  usuarioId   Int
+  usuario     Usuario       @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  beneficioId Int
+  beneficio   Beneficio     @relation(fields: [beneficioId], references: [id])
+
+  @@index([usuarioId])
+  @@index([beneficioId])
+  @@map("resgates")
+}
