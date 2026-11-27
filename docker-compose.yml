@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: clubeunesc-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: clubeunesc
+      POSTGRES_PASSWORD: clubeunesc
+      POSTGRES_DB: clubeunesc
+    ports:
+      - "5440:5432"
+    volumes:
+      - clubeunesc-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clubeunesc"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  clubeunesc-data:
