@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Crown, Flame, Search, Sparkles, Star } from 'lucide-react';
+import { ArrowRight, Crown, Flame, Heart, Search, Sparkles, Star, Store, Ticket, TicketPercent } from 'lucide-react';
 import { api } from '../api/client';
 import type { Beneficio, Categoria } from '../api/types';
 import { useApi } from '../utils/useApi';
@@ -9,6 +9,7 @@ import { BeneficioCard } from '../components/BeneficioCard';
 import { CategoriaIcone, tomCategoria } from '../components/CategoriaIcone';
 import { Erro, SkeletonCards } from '../components/Estados';
 import { primeiroNome } from '../utils/formatos';
+import { Carteirinha } from '../components/Carteirinha';
 
 function Secao({ titulo, icone, link, children }: { titulo: string; icone: React.ReactNode; link?: string; children: React.ReactNode }) {
   return (
@@ -53,8 +54,35 @@ export function Home() {
   }
 
   return (
-    <>
-      <section className="hero">
+    <div className={`home ${usuario ? 'home--logado' : ''}`}>
+      {usuario && (
+        <section className="container painel-aluno so-mobile" aria-labelledby="titulo-carteira">
+          <h1 id="titulo-carteira" className="titulo-marca">
+            Carteira de estudante
+          </h1>
+          <Carteirinha usuario={usuario} />
+          <nav className="atalhos" aria-label="Atalhos">
+            <Link to="/beneficios" className="atalho">
+              <TicketPercent aria-hidden /> Descontos
+            </Link>
+            <Link to="/parceiros" className="atalho">
+              <Store aria-hidden /> Parceiros
+            </Link>
+            <Link to="/meus-resgates" className="atalho">
+              <Ticket aria-hidden /> Resgates
+            </Link>
+            <Link to="/favoritos" className="atalho">
+              <Heart aria-hidden /> Favoritos
+            </Link>
+          </nav>
+          <form className="campo-busca busca-mobile" onSubmit={buscar} role="search">
+            <Search size={20} aria-hidden />
+            <input type="search" placeholder="Buscar benefícios" value={busca} onChange={(e) => setBusca(e.target.value)} aria-label="Buscar benefícios" />
+          </form>
+        </section>
+      )}
+
+      <section className={`hero ${usuario ? 'so-desktop' : ''}`}>
         <div className="container hero__conteudo">
           <div className="hero__texto">
             <span className="hero__selo">
@@ -127,6 +155,6 @@ export function Home() {
           <ListaBeneficios query={{ ordenar: 'recentes', limite: 4 }} />
         </Secao>
       </div>
-    </>
+    </div>
   );
 }

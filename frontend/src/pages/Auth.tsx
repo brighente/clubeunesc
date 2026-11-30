@@ -81,7 +81,7 @@ export function Login() {
   }
 
   return (
-    <AuthLayout titulo="Entrar" subtitulo="Acesse com seu RA ou e-mail.">
+    <AuthLayout titulo="Bem-vindo(a)" subtitulo="Acesse com seu RA ou e-mail para ver seus benefícios.">
       <form onSubmit={enviar} className="formulario" noValidate>
         <MensagemErro erro={erro} />
         <div className="campo">

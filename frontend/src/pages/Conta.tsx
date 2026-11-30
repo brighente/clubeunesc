@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { BadgeCheck, Check, Crown, GraduationCap, Mail, ShieldAlert } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { BadgeCheck, Check, Crown, GraduationCap, LayoutDashboard, LogOut, Mail, ShieldAlert } from 'lucide-react';
+import { Carteirinha } from '../components/Carteirinha';
 import { api } from '../api/client';
 import type { Assinatura, Plano } from '../api/types';
 import { useApi } from '../utils/useApi';
@@ -9,7 +11,8 @@ import { Modal } from '../components/Modal';
 import { formatarData, formatarMoeda, SITUACAO, STATUS_ASSINATURA } from '../utils/formatos';
 
 export function Conta() {
-  const { usuario, recarregar } = useAuth();
+  const { usuario, recarregar, sair } = useAuth();
+  const navigate = useNavigate();
   const toast = useToast();
   const planos = useApi(() => api.get<Plano[]>('/assinaturas/planos'), []);
   const minha = useApi(() => api.get<{ atual: Assinatura | null; historico: Assinatura[] }>('/assinaturas/minha'), []);
@@ -43,29 +46,20 @@ export function Conta() {
       </header>
 
       <div className="conta">
-        <section className="cartao cartao-aluno">
-          <div className="cartao-aluno__topo">
-            <img src="/logo-simbolo.png" alt="" />
-            <span>Carteirinha Clube UNESC</span>
-          </div>
-          <h2>{usuario.nome}</h2>
-          {registro ? (
-            <dl className="cartao-aluno__dados">
-              <div><dt>RA</dt><dd>{registro.ra}</dd></div>
-              <div><dt>Curso</dt><dd>{registro.curso}</dd></div>
-              <div><dt>Fase</dt><dd>{registro.fase}ª</dd></div>
-              <div><dt>Matrícula</dt><dd>{SITUACAO[registro.situacao]}</dd></div>
-            </dl>
-          ) : (
-            <p>Conta administrativa (sem vínculo acadêmico).</p>
-          )}
-          <p className="cartao-aluno__email"><Mail size={16} /> {usuario.email}</p>
-          {usuario.elegivel ? (
-            <span className="selo-status selo-status--ok"><BadgeCheck size={16} /> Validado pela base acadêmica</span>
-          ) : registro ? (
-            <span className="selo-status selo-status--erro"><ShieldAlert size={16} /> Matrícula não ativa — benefícios bloqueados</span>
-          ) : null}
-        </section>
+        <div className="conta__lateral">
+          <Carteirinha usuario={usuario} />
+          <section className="cartao conta__contato" aria-label="Dados da conta">
+            <p><Mail size={16} aria-hidden /> {usuario.email}</p>
+            {registro && (
+              <p><GraduationCap size={16} aria-hidden /> {registro.curso} · {registro.fase}ª fase · matrícula {SITUACAO[registro.situacao].toLowerCase()}</p>
+            )}
+            {usuario.elegivel ? (
+              <span className="selo-status selo-status--ok"><BadgeCheck size={16} /> Validado pela base acadêmica</span>
+            ) : registro ? (
+              <span className="selo-status selo-status--erro"><ShieldAlert size={16} /> Matrícula não ativa — benefícios bloqueados</span>
+            ) : null}
+          </section>
+        </div>
 
         <section className="cartao">
           <h2 className="cartao__titulo"><Crown size={22} /> Assinatura</h2>
@@ -110,6 +104,22 @@ export function Conta() {
             </details>
           )}
         </section>
+        <div className="acoes-largas so-mobile">
+          {usuario.papel === 'ADMIN' && (
+            <Link to="/admin" className="acao-larga">
+              <LayoutDashboard size={20} aria-hidden /> Painel administrativo
+            </Link>
+          )}
+          <button
+            className="acao-larga acao-larga--secundaria"
+            onClick={() => {
+              sair();
+              navigate('/');
+            }}
+          >
+            <LogOut size={20} aria-hidden /> Sair da conta
+          </button>
+        </div>
       </div>
 
       <Modal
