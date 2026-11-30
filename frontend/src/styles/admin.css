@@ -9,14 +9,14 @@
 }
 .admin__logo { display: flex; align-items: center; gap: 10px; text-decoration: none !important; }
 .admin__logo img { height: 30px; width: auto; }
-.admin__logo span { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cinza-600); }
+.admin__logo span { font-size: 0.72rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cinza-600); }
 .admin__menu nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 2px 4px; }
 .admin__menu nav a {
   display: flex; align-items: center; gap: 10px; flex-shrink: 0; padding: 9px 12px; border-radius: var(--raio-sm);
-  color: var(--cinza-700); font-weight: 500; font-size: 0.92rem; text-decoration: none !important; white-space: nowrap;
+  color: var(--cinza-700); font-weight: 700; font-size: 0.92rem; text-decoration: none !important; white-space: nowrap;
 }
 .admin__menu nav a:hover { background: var(--cinza-100); }
-.admin__menu nav a.active { background: var(--azul-600); color: #fff; }
+.admin__menu nav a.active { background: var(--verde-500); color: var(--sobre-verde); font-weight: 900; }
 .admin__voltar { display: none; }
 
 @media (min-width: 1000px) {
@@ -31,7 +31,7 @@
 @media (min-width: 1000px) { .admin__conteudo { padding: 32px 40px 48px; } }
 
 .admin-cabecalho { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
-.admin-cabecalho h1 { font-size: 1.6rem; }
+.admin-cabecalho h1 { font-size: 1.6rem; font-weight: 900; text-decoration: underline; text-decoration-color: var(--verde-500); text-decoration-thickness: 3px; text-underline-offset: 7px; }
 .admin-cabecalho p { color: var(--cinza-600); margin-top: 4px; max-width: 640px; }
 
 .barra-filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
@@ -46,9 +46,9 @@
   border: 1px solid var(--cinza-200); color: inherit; text-decoration: none !important; box-shadow: var(--sombra-sm);
   transition: border-color var(--transicao);
 }
-.indicador:hover { border-color: var(--azul-100); }
+.indicador:hover { border-color: var(--verde-500); }
 .indicador__icone { display: grid; place-items: center; width: 42px; height: 42px; border-radius: var(--raio); background: var(--tom-claro); color: var(--tom); margin-bottom: 6px; }
-.indicador__valor { font-family: var(--fonte-titulo); font-size: 1.9rem; font-weight: 700; line-height: 1; }
+.indicador__valor { font-family: var(--fonte-titulo); font-size: 1.9rem; font-weight: 900; line-height: 1; }
 .indicador__rotulo { font-size: 0.85rem; color: var(--cinza-600); }
 
 .admin-grade { display: grid; gap: 20px; }
@@ -57,7 +57,7 @@
 .resumo-resgates { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
 @media (min-width: 560px) { .resumo-resgates { grid-template-columns: repeat(4, 1fr); } }
 .resumo-resgates div { display: grid; }
-.resumo-resgates strong { font-family: var(--fonte-titulo); font-size: 1.6rem; }
+.resumo-resgates strong { font-family: var(--fonte-titulo); font-size: 1.6rem; font-weight: 900; }
 .resumo-resgates span { font-size: 0.8rem; color: var(--cinza-600); }
 .barra-progresso { height: 10px; border-radius: 99px; background: var(--cinza-200); overflow: hidden; margin-bottom: 8px; }
 .barra-progresso span { display: block; height: 100%; background: linear-gradient(90deg, var(--turquesa-500), var(--verde-500)); border-radius: 99px; }
@@ -69,8 +69,8 @@
 .ranking__texto strong::before { content: counter(ranking) '. '; color: var(--cinza-400); }
 .ranking__texto span { font-size: 0.8rem; color: var(--cinza-600); }
 .ranking__barra { grid-column: 1; height: 8px; border-radius: 99px; background: var(--cinza-100); overflow: hidden; }
-.ranking__barra span { display: block; height: 100%; background: var(--azul-600); border-radius: 99px; }
-.ranking__total { grid-row: 1 / span 2; grid-column: 2; font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.1rem; text-align: right; color: var(--azul-700); }
+.ranking__barra span { display: block; height: 100%; background: var(--verde-500); border-radius: 99px; }
+.ranking__total { grid-row: 1 / span 2; grid-column: 2; font-family: var(--fonte-titulo); font-weight: 900; font-size: 1.1rem; text-align: right; color: var(--azul-600); }
 
 .validador__form {
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 6px 6px 6px 16px;
