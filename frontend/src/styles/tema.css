@@ -1,22 +1,28 @@
 /* ==========================================================
-   Clube UNESC — tokens de design (paleta extraída da logo)
+   Clube UNESC — tokens de design
+   Paleta unificada: logo oficial + versão mobile da equipe
+   (verde-lima #a4d21b, azul #0646bd, cinza #6c7a89, fundo #f1f2ef,
+   tipografia Nunito Sans com pesos 800/900).
    ========================================================== */
 :root {
-  /* Azul royal — cor primária (logo "Clube") */
-  --azul-900: #00246b;
-  --azul-700: #00349a;
-  --azul-600: #0043c0;
-  --azul-500: #1d5fd8;
-  --azul-100: #dbe6fb;
-  --azul-50: #eef3fd;
+  /* Azul — cor primária (logo "Clube") */
+  --azul-900: #002463;
+  --azul-700: #05389a;
+  --azul-600: #0646bd;
+  --azul-500: #2563d9;
+  --azul-100: #d9e4fa;
+  --azul-50: #edf2fd;
 
-  /* Verde lima — destaque e ações (logo "Unesc") */
-  --verde-800: #3f5a00;
-  --verde-700: #557a05;
-  --verde-600: #86b312;
-  --verde-500: #a3d322;
-  --verde-100: #e9f6c4;
-  --verde-50: #f5fbe3;
+  /* Verde lima — cor de superfície e destaque (logo "Unesc") */
+  --verde-800: #3d5600;
+  --verde-700: #577f00; /* texto verde sobre branco (contraste AA) */
+  --verde-600: #8fbb12;
+  --verde-500: #a4d21b; /* verde oficial da versão mobile */
+  --verde-100: #e8f5c2;
+  --verde-50: #f5fbe2;
+
+  /* Texto sobre superfícies verdes: azul profundo (contraste 8:1) */
+  --sobre-verde: var(--azul-900);
 
   /* Turquesa — apoio */
   --turquesa-700: #00747a;
@@ -25,15 +31,16 @@
   --turquesa-100: #cdf3f4;
   --turquesa-50: #e8fafb;
 
-  /* Neutros */
-  --tinta: #182033;
-  --cinza-700: #3d465a;
-  --cinza-600: #586178;
-  --cinza-400: #9aa2b4;
-  --cinza-300: #d3d8e3;
-  --cinza-200: #e4e8f0;
-  --cinza-100: #f1f3f8;
-  --fundo: #f6f8fc;
+  /* Neutros (base quente da versão mobile) */
+  --tinta: #1b2433;
+  --cinza-700: #3f4a59;
+  --cinza-600: #5d6a79; /* derivado de #6c7a89, escurecido para AA */
+  --cinza-500: #6c7a89;
+  --cinza-400: #9aa4b0;
+  --cinza-300: #d4d9de;
+  --cinza-200: #e5e8e3;
+  --cinza-100: #f1f2ef;
+  --fundo: #f4f5f1;
   --superficie: #ffffff;
 
   /* Estados */
@@ -43,18 +50,18 @@
   --aviso-50: #fff6e0;
 
   /* Tipografia */
-  --fonte-titulo: 'Poppins', system-ui, sans-serif;
-  --fonte-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-titulo: 'Nunito Sans', system-ui, sans-serif;
+  --fonte-texto: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Forma */
-  --raio-sm: 8px;
-  --raio: 12px;
-  --raio-lg: 20px;
+  --raio-sm: 10px;
+  --raio: 14px;
+  --raio-lg: 22px;
   --raio-pill: 999px;
-  --sombra-sm: 0 1px 2px rgb(16 24 40 / 6%), 0 1px 3px rgb(16 24 40 / 8%);
-  --sombra: 0 4px 12px rgb(16 24 40 / 8%);
-  --sombra-lg: 0 16px 40px rgb(0 36 107 / 16%);
-  --foco: 0 0 0 3px rgb(2 195 202 / 45%);
+  --sombra-sm: 0 1px 2px rgb(21 32 43 / 5%), 0 2px 6px rgb(21 32 43 / 6%);
+  --sombra: 0 8px 26px rgb(21 32 43 / 9%);
+  --sombra-lg: 0 18px 44px rgb(0 36 99 / 16%);
+  --foco: 0 0 0 4px rgb(164 210 27 / 40%);
 
   --largura-max: 1200px;
   --altura-header: 72px;
