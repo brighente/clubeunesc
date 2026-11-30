@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { ChevronDown, Heart, Home, LayoutDashboard, LogOut, Search, Ticket, User, Crown } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { primeiroNome } from '../utils/formatos';
+import { iniciais as calcularIniciais } from './Carteirinha';
 
 function MenuUsuario() {
   const { usuario, sair } = useAuth();
@@ -17,12 +18,7 @@ function MenuUsuario() {
   }, []);
 
   if (!usuario) return null;
-  const iniciais = usuario.nome
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p[0])
-    .join('');
+  const iniciais = calcularIniciais(usuario.nome);
 
   return (
     <div className="menu-usuario" ref={ref}>
@@ -30,7 +26,9 @@ function MenuUsuario() {
         <span className="avatar" aria-hidden>
           {iniciais}
         </span>
-        <span className="menu-usuario__nome">{primeiroNome(usuario.nome)}</span>
+        <span className="menu-usuario__nome">
+          Olá, <strong>{primeiroNome(usuario.nome)}</strong>
+        </span>
         {usuario.assinatura && <Crown size={14} className="menu-usuario__coroa" aria-label="Assinante" />}
         <ChevronDown size={16} aria-hidden />
       </button>
@@ -65,8 +63,19 @@ function MenuUsuario() {
 function Header() {
   const { usuario } = useAuth();
   return (
-    <header className="header">
+    <header className={`header ${usuario ? 'header--logado' : ''}`}>
       <div className="container header__conteudo">
+        {usuario && (
+          <Link to="/conta" className="header__saudacao so-mobile" aria-label="Minha conta">
+            <span className="avatar avatar--grande" aria-hidden>
+              {calcularIniciais(usuario.nome)}
+            </span>
+            <span>
+              Olá!
+              <strong>{primeiroNome(usuario.nome)}</strong>
+            </span>
+          </Link>
+        )}
         <Link to="/" className="header__logo" aria-label="Clube UNESC — página inicial">
           <img src="/logo-clube-unesc.png" alt="Clube UNESC" />
         </Link>
@@ -101,10 +110,6 @@ function NavInferior() {
   const { usuario } = useAuth();
   return (
     <nav className="nav-inferior" aria-label="Navegação">
-      <NavLink to="/" end>
-        <Home size={22} aria-hidden />
-        Início
-      </NavLink>
       <NavLink to="/beneficios">
         <Search size={22} aria-hidden />
         Buscar
@@ -112,6 +117,10 @@ function NavInferior() {
       <NavLink to={usuario ? '/favoritos' : '/login'}>
         <Heart size={22} aria-hidden />
         Favoritos
+      </NavLink>
+      <NavLink to="/" end className="nav-inferior__inicio">
+        <Home size={22} aria-hidden />
+        Início
       </NavLink>
       <NavLink to={usuario ? '/meus-resgates' : '/login'}>
         <Ticket size={22} aria-hidden />
