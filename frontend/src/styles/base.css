@@ -105,7 +105,7 @@ code { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size:
 .formulario__linha { display: grid; gap: 16px; }
 @media (min-width: 560px) { .formulario__linha { grid-template-columns: 1fr 1fr; } }
 
-.campo { display: grid; gap: 6px; min-width: 0; }
+.campo { display: grid; gap: 6px; min-width: 0; align-content: start; }
 .campo label { font-weight: 800; font-size: 0.9rem; color: var(--cinza-700); }
 .campo small { color: var(--cinza-600); font-size: 0.8rem; }
 
